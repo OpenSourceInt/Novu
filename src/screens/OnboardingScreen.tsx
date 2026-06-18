@@ -8,11 +8,13 @@ import {
   Animated,
 } from 'react-native';
 import { useTheme } from '../context/ThemeContext';
+import { useTranslation } from 'react-i18next';
 
 export default function OnboardingScreen({ onStart }: { onStart: () => void }) {
   const { theme } = useTheme();
   const { colors } = theme;
-  const cardAnims = useRef(features(colors).map(() => new Animated.Value(0))).current;
+  const { t } = useTranslation();
+  const cardAnims = useRef(features(colors, t).map(() => new Animated.Value(0))).current;
 
   useEffect(() => {
     Animated.stagger(150, cardAnims.map((anim) =>
@@ -25,15 +27,15 @@ export default function OnboardingScreen({ onStart }: { onStart: () => void }) {
   }, []);
 
   const styles = makeStyles(colors);
-  const feats = features(colors);
+  const feats = features(colors, t);
 
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
         <Text style={styles.headerTitle}>
-          Maligayang <Text style={styles.headerAccent}>Pagdating!</Text>
+          {t('onboarding.title').split('!')[0]}! <Text style={styles.headerAccent}>{t('onboarding.title').split('!')[1] || ''}</Text>
         </Text>
-        <Text style={styles.headerSub}>Ganito ka matututo sa LearnBasilan</Text>
+        <Text style={styles.headerSub}>{t('onboarding.description')}</Text>
       </View>
 
       <View style={styles.list}>
@@ -68,31 +70,31 @@ export default function OnboardingScreen({ onStart }: { onStart: () => void }) {
           onPress={onStart}
           activeOpacity={0.8}
         >
-          <Text style={styles.btnPrimaryText}>Magsimula Na!</Text>
+          <Text style={styles.btnPrimaryText}>{t('onboarding.getStarted')}</Text>
         </TouchableOpacity>
       </View>
     </SafeAreaView>
   );
 }
 
-function features(colors: any) {
+function features(colors: any, t: any) {
   return [
     {
       icon: '📖',
-      title: 'Mga Aralin',
-      desc: 'Mga interactive na aralin sa iyong sariling wika — Math, Science, English, at higit pa',
+      title: t('onboarding.slide1.title'),
+      desc: t('onboarding.slide1.description'),
       bg: `${colors.coral}1A`,
     },
     {
       icon: '🎮',
-      title: 'Mga Laro at Pagsusulit',
-      desc: 'Sagutin ang mga quiz, kumita ng XP at badges, at makipagkompetensya sa sarili mo',
+      title: t('onboarding.slide2.title'),
+      desc: t('onboarding.slide2.description'),
       bg: `${colors.teal}1A`,
     },
     {
       icon: '📤',
-      title: 'Ibahagi sa QR',
-      desc: 'Makatanggap ng mga aralin mula sa iyong guro gamit lamang ang QR code — walang internet',
+      title: t('onboarding.slide4.title'),
+      desc: t('onboarding.slide4.description'),
       bg: `${colors.gold}1A`,
     },
   ];

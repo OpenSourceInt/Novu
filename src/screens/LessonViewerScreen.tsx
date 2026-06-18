@@ -11,6 +11,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Speech from 'expo-speech';
 import { useTheme } from '../context/ThemeContext';
+import { useTranslation } from 'react-i18next';
 
 export interface LessonView {
   id: number;
@@ -38,6 +39,7 @@ export default function LessonViewerScreen({
   const bottomInset = insets.bottom;
   const { theme } = useTheme();
   const { colors } = theme;
+  const { t } = useTranslation();
 
   const [speaking, setSpeaking] = useState(false);
 
@@ -85,10 +87,10 @@ export default function LessonViewerScreen({
             activeOpacity={0.7}
             hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
           >
-            <Text style={styles.backText}>← Back</Text>
+            <Text style={styles.backText}>{t('app.back')}</Text>
           </TouchableOpacity>
           <Text style={styles.breadcrumb}>
-            {lesson.subjectName} • Chapter {lesson.chapterNumber}
+            {lesson.subjectName} • {t('chapters.chapter', { number: lesson.chapterNumber })}
           </Text>
           <Text style={styles.heroTitle}>{lesson.title}</Text>
         </View>
@@ -116,7 +118,7 @@ export default function LessonViewerScreen({
           >
             <Text style={styles.readAloudIcon}>{speaking ? '⏹' : '🔊'}</Text>
             <Text style={[styles.readAloudText, { color: colors.text }, speaking && { color: colors.coral }]}>
-              {speaking ? ' Stop Reading' : ' Read Aloud'}
+              {speaking ? ` ${t('lessons.stopReading')}` : ` ${t('lessons.readAloud')}`}
             </Text>
           </TouchableOpacity>
 
@@ -137,7 +139,7 @@ export default function LessonViewerScreen({
           activeOpacity={0.8}
           hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
         >
-          <Text style={styles.quizBtnText}>Take Quiz →</Text>
+          <Text style={styles.quizBtnText}>{t('lessons.startQuiz')}</Text>
         </TouchableOpacity>
       </View>
     </SafeAreaView>

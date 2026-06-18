@@ -148,7 +148,16 @@
     "locked": "Nakakandado",
     "unlocked": "Nabuksan na",
     "completed": "Tapos Na",
-    "lessonsCount": "{{count}} na Aralin"
+    "lessonsCount": "{{count}} na Aralin",
+    "chooseSubject": "Pumili ng paksa para magsimulang matuto",
+    "totalLessons": "Kabuuang Aralin",
+    "avgProgress": "Average na Progreso",
+    "noSubjects": "Walang mga paksa na available",
+    "available": "Available",
+    "loading": "Naglo-load...",
+    "grade": "Grade {{level}}",
+    "statusAvailable": "Available - Magsimulang matuto!",
+    "statusCompletePrevious": "Tapusin muna ang nakaraang kabanata"
   },
   "chapters": {
     "title": "Mga Kabanata",
@@ -193,7 +202,13 @@
     "quit": "Umalis sa Quiz",
     "quitConfirm": "Sigurado ka bang gusto mong umalis? Mawawala ang iyong progreso.",
     "timeUp": "Oras Na!",
-    "noQuizzes": "Wala pang quiz."
+    "noQuizzes": "Wala pang quiz.",
+    "exit": "← Umalis",
+    "score": "Score",
+    "nextLesson": "Susunod na Aralin →",
+    "back": "Bumalik",
+    "motivationalGreat": "Magaling!",
+    "motivationalTryAgain": "Subukan Muli!"
   },
   "results": {
     "title": "Mga Resulta ng Quiz",
@@ -423,7 +438,17 @@
     "subjectReceived": "Natanggap na ang paksa!",
     "translationReceived": "Natanggap na ang salin!",
     "cameraPermission": "Kailangan ng pahintulot ng camera para mag-scan ng QR codes",
-    "openSettings": "Buksan ang Mga Setting"
+    "openSettings": "Buksan ang Mga Setting",
+    "back": "← Bumalik",
+    "shareViaQR": "I-share sa QR",
+    "sharing": "I-share...",
+    "howToShare": "Paano i-share:",
+    "shareAnother": "I-share Ulit",
+    "requestingPermission": "Hinihingi ang pahintulot ng camera...",
+    "noCameraAccess": "Walang access sa camera",
+    "grantPermission": "Bigyan ng Pahintulot",
+    "goBack": "Bumalik",
+    "pointCamera": "Itutok ang camera sa QR code"
   },
   "settings": {
     "title": "Mga Setting",

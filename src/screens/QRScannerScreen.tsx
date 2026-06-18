@@ -15,6 +15,7 @@ import { QRContentType } from '../types/qr';
 import type { QRScanResult } from '../types/qr';
 import type { User } from '../services/auth';
 import { useTheme } from '../context/ThemeContext';
+import { useTranslation } from 'react-i18next';
 
 export default function QRScannerScreen({
   user,
@@ -27,6 +28,7 @@ export default function QRScannerScreen({
 }) {
   const { theme } = useTheme();
   const { colors } = theme;
+  const { t } = useTranslation();
   const [permission, requestPermission] = useCameraPermissions();
   const insets = useSafeAreaInsets();
   const topInset = Math.max(insets.top, 16);
@@ -123,7 +125,7 @@ export default function QRScannerScreen({
     return (
       <SafeAreaView style={[styles.container, { backgroundColor: colors.teal }]}>
         <View style={styles.center}>
-          <Text style={[styles.statusText, { color: colors.background }]}>Requesting camera permission...</Text>
+          <Text style={[styles.statusText, { color: colors.background }]}>{t('qr.requestingPermission')}</Text>
         </View>
       </SafeAreaView>
     );
@@ -134,15 +136,15 @@ export default function QRScannerScreen({
       <SafeAreaView style={[styles.container, { backgroundColor: colors.teal }]}>
         <View style={styles.center}>
           <Text style={styles.errorIcon}>📷</Text>
-          <Text style={[styles.errorTitle, { color: colors.background }]}>No camera access</Text>
+          <Text style={[styles.errorTitle, { color: colors.background }]}>{t('qr.noCameraAccess')}</Text>
           <Text style={[styles.errorDesc, { color: 'rgba(255,255,255,0.7)' }]}>
-            Please enable camera in your settings to scan QR codes
+            {t('qr.cameraPermission')}
           </Text>
           <TouchableOpacity style={[styles.retryBtn, { backgroundColor: colors.coral }]} onPress={requestPermission}>
-            <Text style={[styles.retryBtnText, { color: colors.background }]}>Grant Permission</Text>
+            <Text style={[styles.retryBtnText, { color: colors.background }]}>{t('qr.grantPermission')}</Text>
           </TouchableOpacity>
           <TouchableOpacity style={styles.backBtn} onPress={onBack}>
-            <Text style={[styles.backBtnText, { color: 'rgba(255,255,255,0.6)' }]}>Go Back</Text>
+            <Text style={[styles.backBtnText, { color: 'rgba(255,255,255,0.6)' }]}>{t('qr.goBack')}</Text>
           </TouchableOpacity>
         </View>
       </SafeAreaView>
@@ -153,9 +155,9 @@ export default function QRScannerScreen({
     <SafeAreaView style={[styles.container, { backgroundColor: colors.teal }]}>
       <View style={[styles.header, { paddingTop: topInset }]}>
         <TouchableOpacity onPress={onBack}>
-          <Text style={[styles.headerBack, { color: 'rgba(255,255,255,0.8)' }]}>← Back</Text>
+          <Text style={[styles.headerBack, { color: 'rgba(255,255,255,0.8)' }]}>{t('app.back')}</Text>
         </TouchableOpacity>
-        <Text style={[styles.headerTitle, { color: colors.background }]}>Scan QR Code</Text>
+        <Text style={[styles.headerTitle, { color: colors.background }]}>{t('qr.scan')}</Text>
         <View style={{ width: 60 }} />
       </View>
 
@@ -187,7 +189,7 @@ export default function QRScannerScreen({
           </View>
         ) : (
           <View style={[styles.statusCard, { backgroundColor: 'rgba(255,255,255,0.15)' }]}>
-            <Text style={[styles.statusHint, { color: 'rgba(255,255,255,0.7)' }]}>Point your camera at a QR code</Text>
+            <Text style={[styles.statusHint, { color: 'rgba(255,255,255,0.7)' }]}>{t('qr.pointCamera')}</Text>
           </View>
         )}
       </View>

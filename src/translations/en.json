@@ -148,7 +148,16 @@
     "locked": "Locked",
     "unlocked": "Unlocked",
     "completed": "Completed",
-    "lessonsCount": "{{count}} Lessons"
+    "lessonsCount": "{{count}} Lessons",
+    "chooseSubject": "Choose a subject to start learning",
+    "totalLessons": "Total Lessons",
+    "avgProgress": "Avg Progress",
+    "noSubjects": "No subjects available",
+    "available": "Available",
+    "loading": "Loading...",
+    "grade": "Grade {{level}}",
+    "statusAvailable": "Available - Start learning!",
+    "statusCompletePrevious": "Complete previous chapter first"
   },
   "chapters": {
     "title": "Chapters",
@@ -193,7 +202,13 @@
     "quit": "Quit Quiz",
     "quitConfirm": "Are you sure you want to quit? Your progress will be lost.",
     "timeUp": "Time's Up!",
-    "noQuizzes": "No quizzes available yet."
+    "noQuizzes": "No quizzes available yet.",
+    "exit": "← Exit",
+    "score": "Score",
+    "nextLesson": "Next Lesson →",
+    "back": "Back",
+    "motivationalGreat": "Mahusay!",
+    "motivationalTryAgain": "Subukan Muli!"
   },
   "results": {
     "title": "Quiz Results",
@@ -423,7 +438,17 @@
     "subjectReceived": "Subject received!",
     "translationReceived": "Translation received!",
     "cameraPermission": "Camera permission is required to scan QR codes",
-    "openSettings": "Open Settings"
+    "openSettings": "Open Settings",
+    "back": "← Back",
+    "shareViaQR": "Share via QR",
+    "sharing": "Sharing",
+    "howToShare": "How to share:",
+    "shareAnother": "Share Another",
+    "requestingPermission": "Requesting camera permission...",
+    "noCameraAccess": "No camera access",
+    "grantPermission": "Grant Permission",
+    "goBack": "Go Back",
+    "pointCamera": "Point your camera at a QR code"
   },
   "settings": {
     "title": "Settings",

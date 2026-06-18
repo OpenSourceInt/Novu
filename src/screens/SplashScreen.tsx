@@ -12,6 +12,7 @@ import * as Font from 'expo-font';
 import Svg, { Path } from 'react-native-svg';
 import { useTheme } from '../context/ThemeContext';
 import { useResponsive } from '../hooks/useResponsive';
+import { useTranslation } from 'react-i18next';
 
 const systemFont = Platform.select({ default: 'sans-serif', ios: 'System' });
 
@@ -19,6 +20,7 @@ export default function SplashScreen({ onComplete }: { onComplete: () => void })
   const { theme } = useTheme();
   const { colors } = theme;
   const { width } = useResponsive();
+  const { t } = useTranslation();
   const logoScale = useRef(new Animated.Value(0.8)).current;
   const logoOpacity = useRef(new Animated.Value(0)).current;
   const textOpacity = useRef(new Animated.Value(0)).current;
@@ -119,7 +121,7 @@ export default function SplashScreen({ onComplete }: { onComplete: () => void })
         </Animated.Text>
 
         <Animated.Text style={[styles.subtitle, { opacity: subtitleOpacity }]}>
-          Matuto, Maglaro, Magtagumpay{'\n'}— kahit walang internet
+          {t('splash.subtitle')}
         </Animated.Text>
 
         <View style={styles.dots}>

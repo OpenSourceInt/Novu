@@ -169,9 +169,9 @@ export default function HomeScreen({
         <View style={[styles.header, { paddingTop: topInset }]}>
           <View>
             <Text style={styles.greeting}>
-              Hello, <Text style={styles.greetingAccent}>{user.name}!</Text> 👋
+              {t('home.greeting', { name: user.name })} 👋
             </Text>
-            <Text style={styles.greetingSub}>{user.grade} • Last active today</Text>
+            <Text style={styles.greetingSub}>{t('home.grade', { level: user.grade })}</Text>
           </View>
           <View style={styles.headerRight}>
             <TouchableOpacity style={styles.scanBtn} onPress={onScanPress} activeOpacity={0.7} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
@@ -198,7 +198,7 @@ export default function HomeScreen({
                 <Text style={styles.levelBadgeText}>{stats.level}</Text>
               </View>
               <View>
-                <Text style={styles.levelLabel}>Level</Text>
+                <Text style={styles.levelLabel}>{t('profile.level')}</Text>
                 <Text style={styles.levelNum}>{stats.level}</Text>
               </View>
             </View>
@@ -207,7 +207,7 @@ export default function HomeScreen({
                 <Path d="M12 2C12 2 7 8 7 13c0 2.76 2.24 5 5 5s5-2.24 5-5c0-5-5-11-5-11z" />
                 <Path d="M12 18c-2.76 0-5-2.24-5-5 0-1.5.6-3 1.5-4.2C9.5 10 12 14 12 14s2.5-4 3.5-5.2C16.4 10 17 11.5 17 13c0 2.76-2.24 5-5 5z" opacity="0.3" />
               </Svg>
-              <Text style={styles.streakText}>{stats.streak}-day streak!</Text>
+              <Text style={styles.streakText}>{t('home.streak', { count: stats.streak })}</Text>
             </View>
           </View>
           <View style={styles.xpBar}>
@@ -251,7 +251,7 @@ export default function HomeScreen({
           <View style={styles.importedSection}>
             <View style={styles.sectionTitle}>
               <Text style={styles.sectionTitleText}>
-                📥 Recently Imported
+                📥 {t('home.recentLessons')}
               </Text>
               <Text style={styles.sectionTitleCount}>{importedItems.length}</Text>
             </View>
@@ -268,7 +268,7 @@ export default function HomeScreen({
                 <View style={styles.importedInfo}>
                   <Text style={styles.importedTitle}>{item.title}</Text>
                   <Text style={styles.importedType}>
-                    {item.type.toUpperCase()} • New
+                    {item.type.toUpperCase()} • {t('subjects.unlocked')}
                   </Text>
                 </View>
                 <Text style={styles.importedArrow}>→</Text>

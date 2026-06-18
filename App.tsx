@@ -13,6 +13,7 @@ import { QRContentType } from './src/types/qr';
 import './src/i18n';
 import i18n from './src/i18n';
 import { ThemeProvider, useTheme } from './src/context/ThemeContext';
+import { saveLanguage, clearLanguage } from './src/utils/languageStorage';
 
 import SplashScreen from './src/screens/SplashScreen';
 import LanguageScreen from './src/screens/LanguageScreen';
@@ -258,7 +259,7 @@ function AppContent() {
       return (
         <SafeAreaProvider>
           <StatusBar style={isDark ? 'light' : 'dark'} />
-          <LanguageScreen onContinue={(lang) => { setSelectedLanguage(lang); i18n.changeLanguage(lang); navigate('onboarding'); }} />
+          <LanguageScreen onContinue={(lang) => { setSelectedLanguage(lang); i18n.changeLanguage(lang); saveLanguage(lang); navigate('onboarding'); }} />
         </SafeAreaProvider>
       );
 
@@ -557,7 +558,7 @@ function AppContent() {
           <SettingsScreen
             onBack={() => navigate('profile')}
             currentLanguage={selectedLanguage}
-            onLanguageChange={(lang) => { setSelectedLanguage(lang); i18n.changeLanguage(lang); }}
+            onLanguageChange={(lang) => { setSelectedLanguage(lang); i18n.changeLanguage(lang); saveLanguage(lang); }}
             darkMode={isDark}
             onDarkModeToggle={() => setDarkMode(!isDark)}
             textSize={textSize}
@@ -571,6 +572,7 @@ function AppContent() {
               setDarkMode(false);
               setTextSize(16);
               setReadAloud(true);
+              clearLanguage();
               navigate('splash');
             }}
           />

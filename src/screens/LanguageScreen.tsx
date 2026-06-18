@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../context/ThemeContext';
+import { useTranslation } from 'react-i18next';
 
 interface Language {
   id: string;
@@ -30,6 +31,7 @@ export default function LanguageScreen({ onContinue }: { onContinue: (lang: stri
   const topInset = Math.max(insets.top, 16);
   const { theme } = useTheme();
   const { colors } = theme;
+  const { t } = useTranslation();
 
   const styles = makeStyles(colors);
 
@@ -37,9 +39,9 @@ export default function LanguageScreen({ onContinue }: { onContinue: (lang: stri
     <SafeAreaView style={styles.container}>
       <View style={[styles.header, { paddingTop: topInset }]}>
         <Text style={styles.headerTitle}>
-          Pumili ng <Text style={styles.headerAccent}>Wika</Text>
+          {t('language.title')}
         </Text>
-        <Text style={styles.headerSub}>Choose your learning language</Text>
+        <Text style={styles.headerSub}>{t('language.subtitle')}</Text>
       </View>
 
       <View style={styles.list}>
@@ -78,7 +80,7 @@ export default function LanguageScreen({ onContinue }: { onContinue: (lang: stri
           onPress={() => onContinue(selected)}
           activeOpacity={0.8}
         >
-          <Text style={styles.btnPrimaryText}>Magpatuloy</Text>
+          <Text style={styles.btnPrimaryText}>{t('language.continue')}</Text>
         </TouchableOpacity>
       </View>
     </SafeAreaView>

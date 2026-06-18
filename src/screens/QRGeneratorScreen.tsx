@@ -13,6 +13,7 @@ import { QRChunkMeta, QRContentType } from '../types/qr';
 import { createQRPackage } from '../utils/qr/package';
 import { useTheme } from '../context/ThemeContext';
 import { useResponsive } from '../hooks/useResponsive';
+import { useTranslation } from 'react-i18next';
 
 export default function QRGeneratorScreen({
   content,
@@ -29,6 +30,7 @@ export default function QRGeneratorScreen({
 }) {
   const { theme } = useTheme();
   const { colors } = theme;
+  const { t } = useTranslation();
   const { width } = useResponsive();
   const QR_SIZE = width - 80;
   const [chunks] = useState<QRChunkMeta[]>(() => createQRPackage(content, contentType));
@@ -45,9 +47,9 @@ export default function QRGeneratorScreen({
       {/* Header */}
       <View style={[styles.header, { paddingTop: topInset }]}>
         <TouchableOpacity onPress={onBack}>
-          <Text style={[styles.headerBack, { color: colors.textLight }]}>← Back</Text>
+          <Text style={[styles.headerBack, { color: colors.textLight }]}>{t('app.back')}</Text>
         </TouchableOpacity>
-        <Text style={[styles.headerTitle, { color: colors.text }]}>Share via QR</Text>
+        <Text style={[styles.headerTitle, { color: colors.text }]}>{t('qr.shareViaQR')}</Text>
         <View style={{ width: 60 }} />
       </View>
 
@@ -57,7 +59,7 @@ export default function QRGeneratorScreen({
       >
         {/* Content Info */}
         <View style={[styles.infoCard, { backgroundColor: colors.surface, shadowColor: colors.text }]}>
-          <Text style={[styles.infoLabel, { color: colors.textLight }]}>Sharing</Text>
+          <Text style={[styles.infoLabel, { color: colors.textLight }]}>{t('qr.sharing')}</Text>
           <Text style={[styles.infoTitle, { color: colors.text }]}>{title}</Text>
           <View style={[styles.infoBadge, { backgroundColor: colors.coral + '20' }]}>
             <Text style={[styles.infoBadgeText, { color: colors.coral }]}>{contentType.toUpperCase()}</Text>
@@ -88,7 +90,7 @@ export default function QRGeneratorScreen({
             </TouchableOpacity>
 
             <View style={styles.chunkInfo}>
-              <Text style={[styles.chunkLabel, { color: colors.textLight }]}>QR Code</Text>
+              <Text style={[styles.chunkLabel, { color: colors.textLight }]}>{t('qr.title')}</Text>
               <Text style={[styles.chunkCount, { color: colors.text }]}>
                 {currentChunk + 1} of {chunks.length}
               </Text>
@@ -119,13 +121,13 @@ export default function QRGeneratorScreen({
         {/* Single chunk info */}
         {!isMultiChunk && (
           <View style={styles.singleInfo}>
-            <Text style={[styles.singleInfoText, { color: colors.textLight }]}>This content fits in one QR code</Text>
+            <Text style={[styles.singleInfoText, { color: colors.textLight }]}>{t('qr.complete')}</Text>
           </View>
         )}
 
         {/* Instructions */}
         <View style={[styles.instructions, { backgroundColor: colors.teal + '15' }]}>
-          <Text style={[styles.instructionsTitle, { color: colors.text }]}>How to share:</Text>
+          <Text style={[styles.instructionsTitle, { color: colors.text }]}>{t('qr.howToShare')}</Text>
           <Text style={[styles.instructionsText, { color: colors.textMuted }]}>
             {isMultiChunk
               ? `Show each QR code one by one. The student scans all ${chunks.length} codes in order to receive the complete content.`
@@ -137,7 +139,7 @@ export default function QRGeneratorScreen({
       {/* Bottom actions */}
       <View style={styles.bottomActions}>
         <TouchableOpacity style={[styles.btnSecondary, { backgroundColor: colors.surface, borderColor: colors.border }]} onPress={onShareAnother}>
-          <Text style={[styles.btnSecondaryText, { color: colors.text }]}>Share Another</Text>
+          <Text style={[styles.btnSecondaryText, { color: colors.text }]}>{t('qr.shareAnother')}</Text>
         </TouchableOpacity>
       </View>
     </SafeAreaView>

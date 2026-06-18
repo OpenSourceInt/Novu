@@ -12,6 +12,7 @@ import Svg, { Path, Circle } from 'react-native-svg';
 import { getDb } from '../services/database';
 import { getChaptersForSubject, getSubjectProgress, ChapterStatus } from '../services/progress';
 import { useTheme } from '../context/ThemeContext';
+import { useTranslation } from 'react-i18next';
 
 function ProgressRing({
   progress,
@@ -71,6 +72,7 @@ export default function SubjectDetailScreen({
   const topInset = Math.max(insets.top, 16);
   const { theme } = useTheme();
   const { colors } = theme;
+  const { t } = useTranslation();
 
   const [subject, setSubject] = useState<{
     name: string; icon: string; color: string;
@@ -101,10 +103,10 @@ export default function SubjectDetailScreen({
   const statusMeta = (status: ChapterStatus, score: number | null) => {
     if (status === 'completed') {
       const xp = (score ?? 0) === 100 ? 100 : (score ?? 0) >= 75 ? 50 : 0;
-      return `Score: ${score}% • +${xp} XP`;
+      return `${t('results.score')}: ${score}% • +${xp} XP`;
     }
-    if (status === 'unlocked') return 'Available • Start learning!';
-    return 'Complete previous chapter first';
+    if (status === 'unlocked') return t('subjects.statusAvailable');
+    return t('subjects.statusCompletePrevious');
   };
 
   return (
@@ -121,12 +123,12 @@ export default function SubjectDetailScreen({
             activeOpacity={0.7}
             hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
           >
-            <Text style={styles.backText}>← Back</Text>
+            <Text style={styles.backText}>{t('app.back')}</Text>
           </TouchableOpacity>
           <View style={styles.heroContent}>
             <View style={styles.heroText}>
-              <Text style={styles.heroTitle}>{subject?.name ?? 'Loading...'}</Text>
-              <Text style={styles.heroSub}>Grade {userGrade}</Text>
+              <Text style={styles.heroTitle}>{subject?.name ?? t('subjects.loading')}</Text>
+              <Text style={styles.heroSub}>{t('home.grade', { level: userGrade })}</Text>
               <View style={styles.heroStats}>
                 <View style={styles.stat}>
                   <Text style={styles.statIcon}>📊</Text>

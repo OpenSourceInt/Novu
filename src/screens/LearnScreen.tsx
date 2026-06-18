@@ -17,6 +17,7 @@ import { getSubjectProgress, getChaptersForSubject, ChapterStatus } from '../ser
 import BottomNav from '../components/BottomNav';
 import { useTheme } from '../context/ThemeContext';
 import type { User } from '../services/auth';
+import { useTranslation } from 'react-i18next';
 
 const { width } = Dimensions.get('window');
 
@@ -95,6 +96,7 @@ export default function LearnScreen({
   const topInset = Math.max(insets.top, 16);
   const { theme } = useTheme();
   const { colors } = theme;
+  const { t } = useTranslation();
   const themedStyles = useMemo(() => createStyles(colors), [colors]);
 
   const [subjects, setSubjects] = useState<SubjectWithChapters[]>([]);
@@ -169,8 +171,8 @@ export default function LearnScreen({
         {/* Header */}
         <View style={[themedStyles.header, { paddingTop: topInset }]}>
           <View>
-            <Text style={themedStyles.title}>Learn</Text>
-            <Text style={themedStyles.subtitle}>Choose a subject to start learning</Text>
+            <Text style={themedStyles.title}>{t('nav.learn')}</Text>
+            <Text style={themedStyles.subtitle}>{t('subjects.chooseSubject')}</Text>
           </View>
         </View>
 
@@ -181,14 +183,14 @@ export default function LearnScreen({
               <Text style={themedStyles.summaryNum}>
                 {subjects.reduce((sum, s) => sum + s.completed, 0)}
               </Text>
-              <Text style={themedStyles.summaryLabel}>Completed</Text>
+              <Text style={themedStyles.summaryLabel}>{t('subjects.completed')}</Text>
             </View>
             <View style={themedStyles.summaryDivider} />
             <View style={themedStyles.summaryItem}>
               <Text style={themedStyles.summaryNum}>
                 {subjects.reduce((sum, s) => sum + s.total, 0)}
               </Text>
-              <Text style={themedStyles.summaryLabel}>Total Lessons</Text>
+              <Text style={themedStyles.summaryLabel}>{t('subjects.totalLessons')}</Text>
             </View>
             <View style={themedStyles.summaryDivider} />
             <View style={themedStyles.summaryItem}>
@@ -200,7 +202,7 @@ export default function LearnScreen({
                   : 0}
                 %
               </Text>
-              <Text style={themedStyles.summaryLabel}>Avg Progress</Text>
+              <Text style={themedStyles.summaryLabel}>{t('subjects.avgProgress')}</Text>
             </View>
           </View>
         </View>
@@ -282,9 +284,9 @@ export default function LearnScreen({
         {subjects.length === 0 && (
           <View style={themedStyles.emptyState}>
             <Text style={themedStyles.emptyIcon}>📚</Text>
-            <Text style={themedStyles.emptyTitle}>No subjects available</Text>
+            <Text style={themedStyles.emptyTitle}>{t('subjects.noSubjects')}</Text>
             <Text style={themedStyles.emptyDesc}>
-              Import lessons via QR code or ask your teacher to add content.
+              {t('subjects.noLessons')}
             </Text>
           </View>
         )}

@@ -9,6 +9,7 @@ import {
   Dimensions,
 } from 'react-native';
 import { useTheme } from '../context/ThemeContext';
+import { useTranslation } from 'react-i18next';
 
 const { width } = Dimensions.get('window');
 
@@ -34,6 +35,7 @@ export default function QuizEngineScreen({
 }) {
   const { theme } = useTheme();
   const { colors } = theme;
+  const { t } = useTranslation();
 
   const [currentQ, setCurrentQ] = useState(0);
   const [answers, setAnswers] = useState<number[]>([]);
@@ -105,17 +107,17 @@ export default function QuizEngineScreen({
         >
           <Text style={styles.resultEmoji}>{passed ? '🎉' : '💪'}</Text>
           <Text style={[styles.resultTitle, { color: colors.text }]}>
-            {passed ? 'Mahusay!' : 'Subukan Muli!'}
+            {passed ? t('quiz.motivationalGreat') : t('quiz.motivationalTryAgain')}
           </Text>
           <Text style={[styles.resultSub, { color: colors.textMuted }]}>
             {passed
-              ? 'Mahusay ang iyong ginawa! Ipagpatuloy ang magandang aral!'
-              : 'Huwag mawalan ng pag-asa! Maaari mong subukan muli.'}
+              ? t('results.greatJob')
+              : t('results.keepTrying')}
           </Text>
 
           <View style={[styles.scoreCircle, { backgroundColor: colors.surface, borderColor: colors.gold }]}>
             <Text style={[styles.scoreNum, { color: colors.text }]}>{Math.round(pct * 100)}%</Text>
-            <Text style={[styles.scoreLabel, { color: colors.textMuted }]}>Score</Text>
+            <Text style={[styles.scoreLabel, { color: colors.textMuted }]}>{t('quiz.score')}</Text>
           </View>
 
           <Text style={[styles.scoreDetail, { color: colors.textMuted }]}>
@@ -138,7 +140,7 @@ export default function QuizEngineScreen({
                 }}
                 activeOpacity={0.8}
               >
-                <Text style={[styles.retryBtnText, { color: colors.text }]}>Subukan Muli</Text>
+                <Text style={[styles.retryBtnText, { color: colors.text }]}>{t('results.retry')}</Text>
               </TouchableOpacity>
             )}
             <TouchableOpacity
@@ -147,7 +149,7 @@ export default function QuizEngineScreen({
               activeOpacity={0.8}
             >
               <Text style={[styles.doneBtnText, passed && styles.doneBtnTextPrimary, { color: colors.text }]}>
-                {passed ? 'Next Lesson →' : 'Bumalik'}
+                {passed ? t('quiz.nextLesson') : t('quiz.back')}
               </Text>
             </TouchableOpacity>
           </View>
@@ -162,9 +164,9 @@ export default function QuizEngineScreen({
     <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]}>
       <View style={styles.header}>
         <TouchableOpacity onPress={onBack} activeOpacity={0.7}>
-          <Text style={[styles.backText, { color: colors.textLight }]}>← Exit</Text>
+          <Text style={[styles.backText, { color: colors.textLight }]}>{t('quiz.exit')}</Text>
         </TouchableOpacity>
-        <Text style={[styles.headerTitle, { color: colors.text }]}>Quiz</Text>
+        <Text style={[styles.headerTitle, { color: colors.text }]}>{t('quiz.title')}</Text>
         <Text style={[styles.headerCount, { color: colors.textLight }]}>
           {currentQ + 1}/{questions.length}
         </Text>
